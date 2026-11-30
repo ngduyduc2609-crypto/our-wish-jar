@@ -29,6 +29,13 @@
       "when": 1793687083388,
       "tag": "0003_threaded_comment_replies",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796068273421,
+      "tag": "0004_migration",
+      "breakpoints": true
     }
   ]
 }
