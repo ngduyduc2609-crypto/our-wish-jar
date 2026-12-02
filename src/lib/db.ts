@@ -241,7 +241,9 @@ export const fetchLog = () =>
 
 export const fetchPresence = () => rows<Presence>(db.from("daily_presence").select("*"));
 
-function sanitizePayload(table: string, values: Record<string, unknown>, memberId: string | null) {
+function sanitizePayload(table: string, values: Record<string, unknown>, memberId: string | null, partial = false) {
+  // Partial updates (e.g. toggling completed) only validate the fields they send.
+  if (partial) values = { title: "_", name: "_", ...values };
   const resolvedValues = { ...values };
 
   delete resolvedValues.user_id;
@@ -334,8 +336,8 @@ export async function insertRow<T>(table: string, values: Record<string, unknown
 
 export async function updateRow<T>(table: string, id: string, values: Record<string, unknown>) {
   const fallbackMemberId = await currentMemberId();
-  const resolvedValues = sanitizePayload(table, values, fallbackMemberId);
-  for (const key of ["proposed_by", "added_by", "created_by"]) {
+  const resolvedValues = sanitizePayload(table, values, fallbackMemberId, true);
+  for (const key of Object.keys(resolvedValues)) {
     if (!(key in values)) delete resolvedValues[key];
   }
 
