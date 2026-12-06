@@ -55,7 +55,7 @@ export function ImagePicker({
               path={value}
               alt="Ảnh đã chọn"
               position={position ?? null}
-              className="h-40 w-full"
+              className="aspect-square w-full"
             />
             <button
               type="button"

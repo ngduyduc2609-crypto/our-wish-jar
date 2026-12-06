@@ -411,7 +411,7 @@ function FoodCard({
       }}
       className="paper cursor-pointer overflow-hidden rounded-[28px]"
     >
-      <ImageGallery images={imageAssets(food.images, food.image_url, food.image_pos)} alt={food.name} className="h-40 rounded-none" />
+      <ImageGallery images={imageAssets(food.images, food.image_url, food.image_pos)} alt={food.name} className="rounded-none" />
       <div className="p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

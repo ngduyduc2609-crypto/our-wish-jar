@@ -70,7 +70,7 @@ export function MultiImagePicker({ value, onChange }: { value: ImageAsset[]; onC
                   }
                 }
               }}
-              className="flex h-48 touch-pan-x snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain overscroll-y-none select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex aspect-square w-full touch-pan-x snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain overscroll-y-none select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {value.map((image, index) => (
                 <div key={`${image.path}-${index}`} className="h-full min-w-full snap-center snap-always">

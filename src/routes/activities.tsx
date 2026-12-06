@@ -316,7 +316,7 @@ function ActivityCard({
       }}
       className="paper cursor-pointer overflow-hidden rounded-[28px]"
     >
-      <ImageGallery images={imageAssets(activity.images, activity.image_url, activity.image_pos)} alt={activity.name} className="h-40 rounded-none" />
+      <ImageGallery images={imageAssets(activity.images, activity.image_url, activity.image_pos)} alt={activity.name} className="rounded-none" />
       <div className="p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

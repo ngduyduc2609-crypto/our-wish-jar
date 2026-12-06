@@ -194,10 +194,10 @@ function HomePage() {
                     path={cover.path}
                     alt={memory.title}
                     position={cover.position}
-                    className="h-24 w-full"
+                    className="aspect-square w-full"
                   />
                 ) : (
-                  <div className="grid h-24 w-full place-items-center bg-secondary text-2xl">💗</div>
+                  <div className="grid aspect-square w-full place-items-center bg-secondary text-2xl">💗</div>
                 )}
                 <div className="p-3">
                   <p className="line-clamp-2 font-display text-sm font-semibold">{memory.title}</p>

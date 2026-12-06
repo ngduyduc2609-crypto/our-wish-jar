@@ -54,7 +54,7 @@ export function ContentDetailDialog({
                     }
                   }
                 }}
-                className="flex h-64 touch-pan-x snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain overscroll-y-none select-none sm:h-80 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex aspect-square w-full touch-pan-x snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain overscroll-y-none select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {images.map((image, index) => (
                   <div key={`${image.path}-${index}`} className="h-full min-w-full snap-center snap-always">
@@ -74,7 +74,7 @@ export function ContentDetailDialog({
               )}
             </div>
           ) : (
-            <div className="grid h-64 place-items-center text-muted-foreground sm:h-80">
+            <div className="grid aspect-square w-full place-items-center text-muted-foreground">
               <div className="text-center">
                 <Images className="mx-auto size-9" />
                 <p className="mt-2 text-sm">Chưa có ảnh</p>
