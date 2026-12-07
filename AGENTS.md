@@ -21,3 +21,4 @@
 - Suppress native selection/context events once in the root while leaving editable controls caret-capable; portalled content must receive the same protection.
 - Resolve interaction and notification refresh keys through interaction-cache; invalidate only the changed entity data to avoid unrelated mobile refetches.
 - Coalesce visual viewport events into one animation-frame update and skip unchanged dimensions; keyboard transitions must not trigger redundant renders.
+- Keep shared private journal entries in a dedicated member-scoped table and route, separate from memories, so personal writing cannot be confused with saved moments.

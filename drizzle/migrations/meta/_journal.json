@@ -36,6 +36,13 @@
       "when": 1796068273421,
       "tag": "0004_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796679766376,
+      "tag": "0005_create_shared_journal_entries",
+      "breakpoints": true
     }
   ]
 }

@@ -24,12 +24,13 @@ export type Database = {
           id: string
           image_pos: string
           image_url: string | null
-          images: Json
+          images: NonNullable<Json>
           name: string
           note: string | null
           place: string | null
           tags: string[]
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           category?: string
@@ -39,7 +40,7 @@ export type Database = {
           id?: string
           image_pos?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           name: string
           note?: string | null
           place?: string | null
@@ -54,7 +55,7 @@ export type Database = {
           id?: string
           image_pos?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           name?: string
           note?: string | null
           place?: string | null
@@ -79,6 +80,7 @@ export type Database = {
           member_id: string
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_id: string
           content: string
@@ -127,6 +129,7 @@ export type Database = {
           member_id: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -159,6 +162,7 @@ export type Database = {
           id: string
           member_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_id: string
           created_at?: string
@@ -196,6 +200,7 @@ export type Database = {
           day: string
           member_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day?: string
@@ -225,6 +230,7 @@ export type Database = {
           member_id: string
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -273,6 +279,7 @@ export type Database = {
           id: string
           member_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -312,7 +319,7 @@ export type Database = {
           id: string
           image_pos: string
           image_url: string | null
-          images: Json
+          images: NonNullable<Json>
           name: string
           note: string | null
           place: string | null
@@ -321,6 +328,7 @@ export type Database = {
           tried: boolean
           tried_at: string | null
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           address?: string | null
@@ -328,7 +336,7 @@ export type Database = {
           id?: string
           image_pos?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           name: string
           note?: string | null
           place?: string | null
@@ -344,7 +352,7 @@ export type Database = {
           id?: string
           image_pos?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           name?: string
           note?: string | null
           place?: string | null
@@ -363,6 +371,39 @@ export type Database = {
           },
         ]
       }
+      journal_entries: {
+        Row: {
+          content: string
+          created_at: string
+          created_by: string
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          created_by: string
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entries_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       members: {
         Row: {
           color: string
@@ -372,6 +413,7 @@ export type Database = {
           name: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -398,13 +440,14 @@ export type Database = {
           id: string
           image_pos: string
           image_url: string | null
-          images: Json
+          images: NonNullable<Json>
           note: string | null
           rating: number | null
           source_id: string | null
           source_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -412,7 +455,7 @@ export type Database = {
           id?: string
           image_pos?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           note?: string | null
           rating?: number | null
           source_id?: string | null
@@ -426,7 +469,7 @@ export type Database = {
           id?: string
           image_pos?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           note?: string | null
           rating?: number | null
           source_id?: string | null
@@ -452,6 +495,7 @@ export type Database = {
           memory_id: string
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -500,6 +544,7 @@ export type Database = {
           member_id: string | null
           memory_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -541,6 +586,7 @@ export type Database = {
           recipient_member_id: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_member_id?: string | null
           created_at?: string
@@ -585,6 +631,7 @@ export type Database = {
           parent_id: string | null
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -633,6 +680,7 @@ export type Database = {
           member_id: string
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -673,11 +721,12 @@ export type Database = {
           deadline: string | null
           difficulty: string
           id: string
-          images: Json
+          images: NonNullable<Json>
           note: string | null
           proposed_by: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           completed?: boolean
@@ -686,7 +735,7 @@ export type Database = {
           deadline?: string | null
           difficulty?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           note?: string | null
           proposed_by?: string | null
           title: string
@@ -699,7 +748,7 @@ export type Database = {
           deadline?: string | null
           difficulty?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           note?: string | null
           proposed_by?: string | null
           title?: string

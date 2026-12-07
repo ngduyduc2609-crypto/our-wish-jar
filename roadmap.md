@@ -38,3 +38,9 @@
 - [x] Fix mobile reply composer visibility and comment hold actions (focused preview, slide-up, haptic, no @tag).
 - [ ] Refine all six 3D reaction shapes and materials without changing their identities.
 - [ ] Verify comments, replies, holds, and reaction artwork on mobile and desktop.
+
+## Nhật ký chung
+- [ ] Tạo nơi lưu nhật ký riêng tư với quyền thành viên và quyền chỉnh sửa/xóa theo người viết.
+- [ ] Thêm trang nhật ký gọn, hỗ trợ viết, sửa, xóa và xem lại sau khi tải lại.
+- [ ] Thu gọn thanh điều hướng bằng mục Thêm cho Ăn gì, Làm gì và Dấu ấn.
+- [ ] Kiểm tra quyền truy cập, luồng ghi nhật ký và bố cục điện thoại.
